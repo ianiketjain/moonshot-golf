@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --border: rgba(0, 0, 0, 0.08);
+  --ball: #ffffff;
+  --ball-shadow: rgba(0, 0, 0, 0.3);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.dark {
+  --bg: #0d0d0d;
+  --surface: #1a1a1a;
+  --text: #f0ece4;
+  --border: rgba(255, 255, 255, 0.08);
+  --ball: #f0f0f0;
+  --ball-shadow: rgba(255, 255, 255, 0.15);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-dash {
+  animation: dash 0.8s linear infinite;
+}
+
+@keyframes meshShift {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(30deg);
+  }
+}
+
+.animate-mesh {
+  animation: meshShift 9s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--cx), var(--cy)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes flowA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(22vw, 18vh, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(38vw, -8vh, 0) scale(0.95);
+  }
+}
+
+@keyframes flowB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28vw, 22vh, 0) scale(1.18);
+  }
+}
+
+@keyframes flowC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  40% {
+    transform: translate3d(22vw, -12vh, 0) scale(1.12);
+  }
+  75% {
+    transform: translate3d(6vw, -28vh, 0) scale(1.05);
+  }
+}
+
+@keyframes flowD {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(-22vw, -16vh, 0) scale(1.22);
+  }
+  70% {
+    transform: translate3d(12vw, -26vh, 0) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh,
+  [style*='flowA'],
+  [style*='flowB'],
+  [style*='flowC'],
+  [style*='flowD'] {
+    animation: none !important;
+  }
+}
